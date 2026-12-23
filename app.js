@@ -136,6 +136,7 @@ if(i===2){
  texture.style.cssText=box((10-14)/73*100,(32-33.2)/36.5*100,80.3/73*100,38.2/36.5*100)+';border-radius:3%'
  texture.lastElementChild.remove() // transient pointer gloss
  disk.append(texture)
+ add('div','albumDiscGlow','',disk)
  m.insertBefore(disk,lid)
  lid.classList.add('opening')
  lid.animate([{transform:'rotateY(0)'},{transform:'rotateY(-130deg)'}],{duration:780,fill:'forwards'})
