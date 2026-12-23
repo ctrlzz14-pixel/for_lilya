@@ -366,3 +366,26 @@ main[data-scene="3"]>.stage>.b,main[data-scene="4"]>.stage>.a{
 /* The envelope artwork already contains a disc. Show the animated copy only after opening. */
 main[data-scene="4"] .record{opacity:0;transition:opacity .32s ease}
 main[data-scene="4"] .stage:has(button:disabled) .record{opacity:1}
+
+/* Album: lift a single disc from an empty case, not from the baked lily disc. */
+main[data-scene="2"] .albumTray{
+ position:absolute;border-radius:3%;pointer-events:none;
+ background:linear-gradient(120deg,#252125,#0c0a0d 22%,#151215 72%,#2b252a);
+ border:2px solid #d6c6d6a0;
+ box-shadow:inset 0 0 0 2px #eee6ec45,inset 0 0 0 5px #080708,
+  inset 0 0 1.7cqw #fff4,0 0 1.4cqw #120e12;
+}
+main[data-scene="2"] .albumTray:before{
+ content:"";position:absolute;inset:5%;border-radius:50%;
+ border:1px solid #e4d7e36b;
+ background:radial-gradient(circle,#080609 0 8%,#50444e 8.5% 10%,#100e11 10.5% 15%,#29232b 15.5% 16%,#100e11 16.5% 69%,#211b23 73%,#080609 100%);
+ box-shadow:inset 0 0 1.8cqw #000,0 0 0 1px #000b;
+}
+main[data-scene="2"] .albumLid.opening{
+ background:linear-gradient(125deg,#ddd9e719,transparent 38%,#dac5d51c 75%,transparent);
+ border:1px solid #ffffff83;box-shadow:inset 0 0 0 2px #fff3,inset 0 0 1.5cqw #fff3;
+}
+main[data-scene="2"] .albumLid.opening>*{visibility:hidden}
+main[data-scene="2"] .albumDisc{background:#0b090c;isolation:isolate}
+main[data-scene="2"] .albumDiscArt{pointer-events:none}
+main[data-scene="2"] .albumDiscArt .portrait{inset:29%}

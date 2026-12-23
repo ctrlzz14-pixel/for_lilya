@@ -87,7 +87,9 @@ hot(0,0,100,100,'К фото',()=>play(current>0?1:2));later(4000,()=>play(curre
 if(i===2){
  let n=selected,open=available.has(n),done=seen.size===50
  let top=add('div','counter');top.textContent=seen.size+' / 50'
- let lid=part(10,32,80.3,38.2);lid.style.cssText+=';border-radius:3%;transform-origin:left center'
+ // Cover the baked-in front disc with an empty tray; the original background remains behind it.
+ let tray=add('div','albumTray',box(10,32,80.3,38.2))
+ let lid=part(10,32,80.3,38.2,'albumLid');lid.style.cssText+=';border-radius:3%;transform-origin:left center'
  const covers=['c5.webp','chrome-stars.webp','c4.webp','c6.webp','c7.webp']
  const art=n=>covers[n%covers.length]
  const skin=art(n)
@@ -125,11 +127,18 @@ if(i===2){
  if(!test)key('сохранить прогресс',backup,feet)
  let hit=hot(5,24,90,49,'Открыть футляр',e=>{
  if(!open)return note('QR-код на обороте откроет эту фотографию')
- e.currentTarget.disabled=true;m.onpointermove=null
+ e.currentTarget.disabled=true;m.onpointermove=m.onpointerleave=null
+ // Use the exact visible cover as the disc texture, in its original coordinates.
+ // The transparent opening lid and empty tray never expose a second artwork.
+ let disk=add('div','part albumDisc shine',box(14,33.2,73,36.5))
+ let texture=lid.cloneNode(true)
+ texture.className='part albumDiscArt'
+ texture.style.cssText=box((10-14)/73*100,(32-33.2)/36.5*100,80.3/73*100,38.2/36.5*100)+';border-radius:3%'
+ texture.lastElementChild.remove() // transient pointer gloss
+ disk.append(texture)
+ m.insertBefore(disk,lid)
+ lid.classList.add('opening')
  lid.animate([{transform:'rotateY(0)'},{transform:'rotateY(-130deg)'}],{duration:780,fill:'forwards'})
- let disk=part(14,33.2,73,36.5,'albumDisc shine')
- if(n!==40)disk.style.background='url('+skin+') center/cover',disk.replaceChildren()
- add('div','portrait','background-image:url(t'+n+'.jpg)',disk)
  disk.animate([{transform:'none'},{transform:'translateY(-12%) rotate(180deg) scale(1.15)'},{transform:'rotate(320deg) scale(3)',opacity:0}],{delay:400,duration:950,fill:'both'})
  later(1350,()=>{current=n;play(1)})
  })
