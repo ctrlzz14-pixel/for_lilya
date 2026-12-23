@@ -357,3 +357,12 @@ main[data-scene="2"] .albumDisc .portrait{inset:28%}
   white-space:normal;overflow:visible;letter-spacing:-.025em;
  }
 }
+
+/* Remove sprite seam pixels without masking the moving disc. */
+main[data-scene="3"]>.stage>.b,main[data-scene="4"]>.stage>.a{
+ -webkit-mask-image:linear-gradient(90deg,transparent 0px,transparent 2px,#000 5px,#000 calc(100% - 5px),transparent calc(100% - 2px),transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0px,transparent 2px,#000 5px,#000 calc(100% - 5px),transparent calc(100% - 2px),transparent 100%);
+}
+/* The envelope artwork already contains a disc. Show the animated copy only after opening. */
+main[data-scene="4"] .record{opacity:0;transition:opacity .32s ease}
+main[data-scene="4"] .stage:has(button:disabled) .record{opacity:1}
