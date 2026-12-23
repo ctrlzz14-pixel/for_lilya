@@ -130,7 +130,7 @@ if(i===2){
  e.currentTarget.disabled=true;m.onpointermove=m.onpointerleave=null
  // Use the exact visible cover as the disc texture, in its original coordinates.
  // The transparent opening lid and empty tray never expose a second artwork.
- let disk=add('div','part albumDisc shine',box(14,33.2,73,36.5))
+ let disk=add('div','part albumDisc',box(14,33.2,73,36.5))
  let texture=lid.cloneNode(true)
  texture.className='part albumDiscArt'
  texture.style.cssText=box((10-14)/73*100,(32-33.2)/36.5*100,80.3/73*100,38.2/36.5*100)+';border-radius:3%'
