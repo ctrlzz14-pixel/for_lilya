@@ -1,0 +1,48 @@
+/* Bonus track — same typography, chrome ribbon and proportions as the approved storyboard. */
+main[data-scene="7"],main[data-scene="7"]>.stage{background:#09060a}
+main[data-scene="7"]::before{display:none!important}
+main[data-scene="7"]>.stage{width:100%;height:100%;overflow:hidden;mask-image:none;-webkit-mask-image:none}
+.finale-layout{position:absolute;inset:0;container-type:size;isolation:isolate;overflow:hidden;background:#09060a;color:#fff1f4;font:italic 8cqw/1 Archive,Georgia,serif;text-align:center;touch-action:pan-y}
+.finale-layout>*{position:absolute}
+.finale-chrome{inset:0;background:url(art2.webp) left center/300% 100% no-repeat;z-index:-3}
+.finale-chrome-mask{inset:0;background:linear-gradient(to bottom,transparent 9%,#09060a 17.5%,#09060a 84.3%,transparent 93%);z-index:-2}
+.finale-header{left:6.2%;right:7%;top:max(2.7%,env(safe-area-inset-top));z-index:3;display:flex;justify-content:space-between;align-items:center;font:400 3.1cqw/1.2 system-ui,sans-serif;color:#f2dbe4}
+main .finale-header .finale-album{font:400 3.1cqw/1.2 system-ui,sans-serif!important;letter-spacing:0;padding:0}
+.finale-layout h2{margin:0;font:italic 8.5cqw/1.05 Archive,Georgia,serif;font-weight:400;letter-spacing:0}
+.finale-layout h2 span{display:block}
+.finale-intro{top:14.5%;left:0;right:0}
+.finale-intro span+span{font-size:9cqw}
+.finale-star{display:block;position:absolute;background:#f9dbe5;width:4cqw;aspect-ratio:1;clip-path:polygon(50% 0,59% 34%,66% 41%,100% 50%,66% 59%,59% 66%,50% 100%,41% 66%,34% 59%,0 50%,34% 41%,41% 34%)}
+.finale-star-big{width:9cqw;right:7.5%;top:26.5%}
+.finale-star-small{width:5.7cqw;left:8%;top:68.2%}
+.finale-circle{position:relative;overflow:hidden;border-radius:50%;border:1px solid #e8b3c5;background:#271b26;box-shadow:0 0 0 1px #e8b3c528;aspect-ratio:1}
+.finale-circle img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover;border-radius:50%;display:block}
+.finale-feature{position:absolute;left:50%;top:50%;width:min(80cqw,40cqh);transform:translate(-50%,-50%)}
+.finale-name{left:0;right:0;top:75.5%;font-size:8.2cqw;color:#ffd9e5}
+.finale-poster{inset:0;background:url(40.jpg) center/cover no-repeat;z-index:-3}
+.finale-layout[data-page="1"]::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a070b70,transparent 13%,transparent 66%,#09060ab0 100%);z-index:-2}
+.finale-edit-title{bottom:8.3%;left:0;right:0;font-size:9cqw!important;line-height:1!important;text-shadow:0 2px 12px #08050760}
+.finale-edit-title span+span{font-size:10cqw}
+.finale-newyear-title{top:11.5%;left:0;right:0;font-size:10.45cqw!important;line-height:.96!important}
+.finale-newyear-title span+span{font-size:12.15cqw;color:#f3c6d5}
+.finale-grid{inset:23.6% 7.6% 14.2%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));align-items:center;justify-items:center;gap:0}
+.finale-tile{width:min(17.65cqw,9.1cqh);flex:none}
+.finale-empty{border-color:#866f83;background:#251c27;box-shadow:none}
+.finale-empty .finale-star{width:17%;background:#a58499;top:50%;left:50%;transform:translate(-50%,-50%)}
+.finale-heart{font:400 8cqw/1 Georgia,serif;color:#eeb3cb}
+.finale-signoff{bottom:11.2%;left:0;right:0;font-size:6.5cqw;line-height:1}
+.finale-nav{bottom:max(3.2%,env(safe-area-inset-bottom));left:6.8%;right:6.8%;height:3.3%;display:flex;align-items:stretch;gap:0;z-index:3;grid-template-columns:none}
+.finale-trail{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.finale-trail i{width:1px;height:min(.85cqh,8px);background:#c1aab8;opacity:.92}
+.finale-marker{width:4cqw;top:50%;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 0 3px #ffd9e5)}
+main .finale-nav-hit{position:relative;width:33.333%;height:100%;padding:0!important;border:0!important;border-radius:0!important}
+main .finale-prev,main .finale-next{position:absolute;z-index:4;bottom:max(2.8%,env(safe-area-inset-bottom));font:400 5cqw/1 system-ui!important;color:#f2dbe4;opacity:.8;padding:0!important;min-width:5.4%;height:4%;border:0;background:none}
+.finale-prev{left:.4%}.finale-next{right:.4%}
+.finale-layout button:focus-visible{outline:2px solid #f3c6d5;outline-offset:3px}
+.finale-layout[data-page]{animation:finale-in .35s ease both}
+@keyframes finale-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.finale-layout[data-page]{animation:none}}
+@media(orientation:landscape) and (max-height:620px){
+ body:not(.cinema) main[data-scene="7"]{position:fixed;inset:0;width:100vw;height:100dvh}
+ main[data-scene="7"]>.stage{max-width:50dvh;margin:auto}
+}

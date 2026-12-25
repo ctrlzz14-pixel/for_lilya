@@ -33,14 +33,7 @@ function backup(){
  else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>note('Ссылка скопирована. Сохрани её для восстановления.')).catch(()=>prompt('Скопируй ссылку',url))
  else prompt('Скопируй ссылку',url)
 }
-function finalScreen(b){
- const file=window.finalFilm
- if(!file){play(2);return}
- b.replaceChildren()
- const v=add('video','','inset:10% 0;height:78%',b);v.controls=v.playsInline=true;v.src=file;v.play().catch(()=>{})
- const a=add('a','','position:absolute;bottom:5%;right:8%;color:white',b);a.download='Лиле-2026.mp4';a.href=file;a.textContent='скачать видео'
- let btn=add('button','','position:absolute;bottom:5%;left:8%;margin:0',b);btn.textContent='мой альбом';btn.onclick=()=>play(2)
-}
+function finalScreen(){play(7)}
 
 let activeURL=null,lastPhoto=1;let seq=0,scene,base,pos
 function add(tag,cl,css='',parent=m){let e=document.createElement(tag);e.className=cl;e.style.cssText=css;parent.append(e);return e}
@@ -70,6 +63,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classLi
 function play(i){
 let id=++seq;scene=i;viewport.dataset.scene=i;manual=false;autoDismissed=false;updateView();const later=(ms,f)=>setTimeout(()=>{if(id===seq)f()},ms)
 m.querySelector('video')?.pause();if(activeURL){URL.revokeObjectURL(activeURL);activeURL=null}m.replaceChildren();m.onpointermove=m.onpointerleave=null
+if(i===7){renderFinale(m,()=>play(2),Math.max(0,Math.min(2,Number(params.get('part'))||0)));return}
 
 
 base=[0,3].includes(i)?'b':'a';pos=[0,0,50,50,100][i];viewport.style.setProperty('--x',pos+'%')
@@ -169,7 +163,7 @@ cd.animate([{transform:'none'},{transform:'translateY(-46%) scale(1.05)',offset:
 later(1700,()=>{let go=hot(0,18,100,65,'Дальше',ev=>{
 ev.currentTarget.disabled=true;ev.currentTarget.innerHTML=''
 cd.animate([{transform:'translateY(-11%) scale(1.32)'},{transform:'rotate(320deg) scale(2.6)',opacity:0}],{duration:1200,fill:'forwards',easing:'ease-in'})
-later(1050,()=>{let b=add('div','bonus');b.innerHTML='<div class="script" style="font-size:8.1cqw;line-height:1.04">Лиль, а теперь<br>отсканируй все 50<br>фотографий<br>в обратном порядке…</div><div class="script punch">Шучу. Включай звук ♡</div><button style="position:absolute;bottom:3%;left:30%;width:40%;font-size:3cqw;animation:fade .6s 3.2s both">мой альбом</button>';let action=b.querySelector('button');if(window.finalFilm)action.textContent='смотреть видео';action.onclick=()=>finalScreen(b)})})
+later(1050,()=>{let b=add('div','bonus');b.innerHTML='<div class="script" style="font-size:8.1cqw;line-height:1.04">Лиль, а теперь<br>отсканируй все 50<br>фотографий<br>в обратном порядке…</div><div class="script punch">Шучу. Включай звук ♡</div><button style="position:absolute;bottom:3%;left:30%;width:40%;font-size:3cqw;animation:fade .6s 3.2s both">мой альбом</button>';let action=b.querySelector('button');action.textContent='смотреть поздравления';action.onclick=()=>finalScreen()})})
 go.innerHTML='<span style="position:absolute;bottom:2%;left:0;width:100%;animation:fade .7s both">нажми на диск ♡</span>'})})}
 }
 function example(i){
@@ -234,4 +228,4 @@ back.onclick=()=>{
 }
 full.onclick=()=>{if(v.requestFullscreen)v.requestFullscreen().catch(()=>v.webkitEnterFullscreen?.());else v.webkitEnterFullscreen?.()}
 }
-play(0)
+play(params.get('bonus')==='preview'?7:0)
