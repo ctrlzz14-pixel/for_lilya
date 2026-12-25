@@ -19,8 +19,7 @@ function renderFinale(parent,onAlbum,initial=0){
   if(page===1)el('div','finale-poster')
   else{el('div','finale-chrome');el('div','finale-chrome-mask')}
   const head=el('header','finale-header')
-  const album=el('button','finale-album','bonus track',head);album.type='button';album.title='Вернуться в альбом';album.setAttribute('aria-label','Бонус-трек — вернуться в альбом');album.onclick=onAlbum
-  el('span','','2026',head)
+  const album=el('button','finale-album','2026',head);album.style.marginLeft='auto';album.type='button';album.title='Вернуться в альбом';album.setAttribute('aria-label','Вернуться в альбом');album.onclick=onAlbum
   if(page===0){
    const heading=el('h2','finale-intro')
    el('span','','от тех, кому',heading);el('span','','с тобой хорошо',heading)
