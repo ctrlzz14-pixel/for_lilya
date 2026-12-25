@@ -1,6 +1,7 @@
 /* The final gift storyboard. Media stays separate until the complete film is approved. */
 function renderFinale(parent,onAlbum,initial=0){
  const previews=Array.from({length:6},(_,i)=>'bonus-previews/'+String(i+1).padStart(2,'0')+'.jpg')
+ for(const src of ['40.jpg',...previews]){const image=new Image();image.src=src}
  let page=Math.max(0,Math.min(2,initial)),startX=0
  const root=document.createElement('section')
  root.className='finale-layout'
