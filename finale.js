@@ -40,7 +40,7 @@ function renderFinale(parent,onAlbum,initial=0,autoplay=true){
  }
  function common(){
   if(page===0||page===2){el('div','finale-chrome');el('div','finale-chrome-mask')}
-  const head=el('header','finale-header');const back=el('button','finale-album','2026',head);back.style.marginLeft='auto';back.type='button';back.title='Вернуться в альбом';back.setAttribute('aria-label','Вернуться в альбом');back.onclick=dispose
+  const head=el('header','finale-header');const back=el('button','finale-album',page===3?'← в альбом':'2026',head);back.style.marginLeft=page===3?'0':'auto';if(page===3){back.style.position='relative';back.style.zIndex='10';}back.type='button';back.title='Вернуться в альбом';back.setAttribute('aria-label','Вернуться в альбом');back.onclick=dispose
  }
  function navigation(){
   const nav=el('nav','finale-nav');nav.setAttribute('aria-label','Экраны финала');const trail=el('div','finale-trail','',nav);for(let i=0;i<51;i++)el('i','','',trail);marker=star('finale-marker',trail);updateMarker()
