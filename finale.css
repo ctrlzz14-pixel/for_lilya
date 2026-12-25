@@ -3,7 +3,7 @@ main[data-scene="7"],main[data-scene="7"]>.stage{background:#09060a}
 main[data-scene="7"]::before{display:none!important}
 main[data-scene="7"]>.stage{width:100%;height:100%;overflow:hidden;mask-image:none;-webkit-mask-image:none}
 .finale-layout{position:absolute;inset:0;container-type:size;isolation:isolate;overflow:hidden;background:#09060a;color:#fff1f4;font:italic 8cqw/1 Archive,Georgia,serif;text-align:center;touch-action:pan-y}
-.finale-layout>*{position:absolute}
+.finale-layout>*{position:absolute}.finale-screen>*{position:absolute}
 .finale-chrome{inset:0 -2px;background:url(art2.webp) left center/300% 100% no-repeat;z-index:-3}
 .finale-chrome-mask{inset:0;background:linear-gradient(to bottom,transparent 9%,#09060a 17.5%,#09060a 84.3%,transparent 93%);z-index:-2}
 .finale-header{left:6.2%;right:7%;top:max(2.7%,env(safe-area-inset-top));z-index:3;display:flex;justify-content:space-between;align-items:center;font:400 3.1cqw/1.2 system-ui,sans-serif;color:#f2dbe4}
@@ -19,8 +19,7 @@ main .finale-header .finale-album{font:400 3.1cqw/1.2 system-ui,sans-serif!impor
 .finale-circle img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover;border-radius:50%;display:block}
 .finale-feature{position:absolute;left:50%;top:50%;width:min(80cqw,40cqh);transform:translate(-50%,-50%)}
 .finale-name{left:0;right:0;top:75.5%;font-size:8.2cqw;color:#ffd9e5}
-.finale-poster{inset:0;background:url(40.jpg) center/cover no-repeat;z-index:-3}
-.finale-layout[data-page="1"]::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a070b70,transparent 13%,transparent 66%,#09060ab0 100%);z-index:-2}
+.finale-screen[data-page="1"]::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a070b70,transparent 13%,transparent 66%,#09060ab0 100%);z-index:-2}
 .finale-edit-title{bottom:8.3%;left:0;right:0;font-size:9cqw!important;line-height:1!important;text-shadow:0 2px 12px #08050760}
 .finale-edit-title span+span{font-size:10cqw}
 .finale-newyear-title{top:11.5%;left:0;right:0;font-size:10.45cqw!important;line-height:.96!important}
@@ -39,10 +38,40 @@ main .finale-nav-hit{position:relative;width:33.333%;height:100%;padding:0!impor
 main .finale-prev,main .finale-next{position:absolute;z-index:4;bottom:max(2.8%,env(safe-area-inset-bottom));font:400 5cqw/1 system-ui!important;color:#f2dbe4;opacity:.8;padding:0!important;min-width:5.4%;height:4%;border:0;background:none}
 .finale-prev{left:.4%}.finale-next{right:.4%}
 .finale-layout button:focus-visible{outline:2px solid #f3c6d5;outline-offset:3px}
-.finale-layout[data-page]{animation:finale-in .35s ease both}
+
 @keyframes finale-in{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.finale-layout[data-page]{animation:none}}
 @media(orientation:landscape) and (max-height:620px){
  body:not(.cinema) main[data-scene="7"]{position:fixed;inset:0;width:100vw;height:100dvh}
  main[data-scene="7"]>.stage{max-width:50dvh;margin:auto}
 }
+/* Only the scene layer changes; keep the previous frame beneath the next crossfade. */
+.finale-screen{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#09060a;color:#fff1f4;opacity:0;animation:finale-scene-in .68s cubic-bezier(.2,.68,.25,1) forwards}
+.finale-screen.finale-out{animation:none;opacity:1;pointer-events:none}
+@keyframes finale-scene-in{from{opacity:0}to{opacity:1}}
+.finale-layout .finale-circle .finale-video{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border-radius:50%;object-fit:cover;z-index:2;background:transparent;animation:none;pointer-events:none}
+.finale-circle[role="button"]{cursor:pointer;touch-action:manipulation;outline:none}
+.finale-circle[role="button"]:focus-visible{outline:2px solid #f3c6d5;outline-offset:3px}
+.finale-circle.finale-active{border-color:#ecc3d4;box-shadow:0 0 0 1px #e8b3c55c,0 0 2cqw #f4aac83d;transition:box-shadow .6s,border-color .6s}
+.finale-paused .finale-active{box-shadow:0 0 0 1px #e8b3c540}
+.finale-name{padding:0 9%;white-space:normal;line-height:1.04}
+.finale-edit-touch{position:absolute;inset:8% 0 8%;z-index:1;cursor:pointer;touch-action:manipulation}
+.finale-nav{z-index:5}
+.finale-nav-hit{background:none!important}
+.finale-marker{transition:left .22s linear}
+.finale-unrevealed{opacity:0;transform:translateY(6px) scale(.92);pointer-events:none;transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.3,1)}
+.finale-unrevealed.finale-revealed{opacity:1;transform:none;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.finale-screen{animation:none;opacity:1}.finale-unrevealed{transition:none}}
+
+/* Final row: two equal circles symmetrically around the centre, with the heart in the gap. */
+.finale-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.finale-grid>.finale-tile{grid-column:span 2}
+.finale-grid>.finale-tile:nth-child(16){grid-column:2/span 2;grid-row:6}
+.finale-grid>.finale-tile:nth-child(17){grid-column:4/span 2;grid-row:6}
+.finale-grid>.finale-heart{position:absolute;left:50%;bottom:calc(100% / 12);transform:translate(-50%,50%) scale(.92);line-height:1;pointer-events:none}
+.finale-grid>.finale-heart.finale-revealed{transform:translate(-50%,50%) scale(1);pointer-events:none}
+/* The edit shares the inline video element with all greetings, including pause/resume. */
+.finale-edit-touch{inset:0;z-index:0;overflow:hidden}
+.finale-edit-touch>img,.finale-layout .finale-edit-touch .finale-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;border-radius:0}
+.finale-screen[data-page="1"]::before{z-index:1;pointer-events:none;background:linear-gradient(180deg,#09060a65,transparent 12%,transparent 88%,#09060a70)}
+.finale-edit-touch:focus-visible{outline:2px solid #f3c6d5;outline-offset:-4px}
