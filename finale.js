@@ -1,4 +1,14 @@
 /* The final gift storyboard. Media stays separate until the complete film is approved. */
+const finaleParticipants = Object.freeze([
+ "Майкл Горб",
+ "Ксеня",
+ "Егор Сигареткин",
+ "Дашка Бодрых",
+ "Лена Паневина",
+ "Тольцен",
+ "Саша Камата",
+ "Аля и Лиза"
+])
 function renderFinale(parent,onAlbum,initial=0){
  const previews=Array.from({length:6},(_,i)=>'bonus-previews/'+String(i+1).padStart(2,'0')+'.jpg')
  for(const src of ['40.jpg',...previews]){const image=new Image();image.src=src}
@@ -25,8 +35,8 @@ function renderFinale(parent,onAlbum,initial=0){
    el('span','','от тех, кому',heading);el('span','','с тобой хорошо',heading)
    star('finale-star-big');star('finale-star-small')
    const circle=el('div','finale-circle finale-feature')
-   const img=el('img','','',circle);img.src=previews[0];img.alt='Дашка'
-   el('div','finale-name','Дашка')
+   const img=el('img','','',circle);img.src=previews[0];img.alt=finaleParticipants[3]
+   el('div','finale-name',finaleParticipants[3])
   }else if(page===1){
    const title=el('h2','finale-edit-title')
    el('span','','ещё один год',title);el('span','','вместе ♡',title)
@@ -37,7 +47,7 @@ function renderFinale(parent,onAlbum,initial=0){
    grid.setAttribute('aria-label','17 поздравлений от 18 участников')
    for(let i=0;i<17;i++){
     const circle=el('div','finale-circle finale-tile',null,grid)
-    if(previews[i]){const img=el('img','','',circle);img.src=previews[i];img.alt=i===4?'Аля и Лиза':'Кадр поздравления'}
+    if(previews[i]){const img=el('img','','',circle);img.src=previews[i];img.alt=i===0?finaleParticipants[3]:i===4?finaleParticipants[7]:'Кадр поздравления'}
     else{circle.classList.add('finale-empty');star('',circle)}
    }
    const heart=el('div','finale-heart','♡',grid);heart.setAttribute('aria-hidden','true')
