@@ -63,7 +63,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classLi
 function play(i){
 let id=++seq;scene=i;viewport.dataset.scene=i;manual=false;autoDismissed=false;updateView();const later=(ms,f)=>setTimeout(()=>{if(id===seq)f()},ms)
 m.querySelector('video')?.pause();if(activeURL){URL.revokeObjectURL(activeURL);activeURL=null}m.replaceChildren();m.onpointermove=m.onpointerleave=null
-if(i===7){renderFinale(m,()=>play(2),Math.max(0,Math.min(2,Number(params.get('part'))||0)));return}
+if(i===7){renderFinale(m,()=>play(2),Math.max(0,Math.min(params.get('bonus')==='preview'?3:2,Number(params.get('part'))||0)));return}
 
 
 base=[0,3].includes(i)?'b':'a';pos=[0,0,50,50,100][i];viewport.style.setProperty('--x',pos+'%')

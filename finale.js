@@ -40,7 +40,7 @@ function renderFinale(parent,onAlbum,initial=0,autoplay=true){
  }
  function common(){
   if(page===0||page===2){el('div','finale-chrome');el('div','finale-chrome-mask')}
-  const head=el('header','finale-header');const back=el('button','finale-album',page===3?'← в альбом':'2026',head);back.style.marginLeft=page===3?'0':'auto';if(page===3){back.style.position='relative';back.style.zIndex='10';}back.type='button';back.title='Вернуться в альбом';back.setAttribute('aria-label','Вернуться в альбом');back.onclick=dispose
+  const head=el('header','finale-header');const back=el('button',page===3?'return finale-return':'finale-album',page===3?'← в альбом':'2026',head);back.style.marginLeft=page===3?'0':'auto';back.type='button';back.title='Вернуться в альбом';back.setAttribute('aria-label','Вернуться в альбом');back.onclick=dispose
  }
  function navigation(){
   const nav=el('nav','finale-nav');nav.setAttribute('aria-label','Экраны финала');const trail=el('div','finale-trail','',nav);for(let i=0;i<51;i++)el('i','','',trail);marker=star('finale-marker',trail);updateMarker()
@@ -68,11 +68,11 @@ function renderFinale(parent,onAlbum,initial=0,autoplay=true){
    el('div','finale-signoff','с любовью, твои люди')
    if(group.length)showGroup(0,auto);else {revealThrough(tiles.length-1);if(auto)tileTimers.push(setTimeout(()=>go(3,true),2200))}
   }else{
-   const surface=el('div','finale-edit-touch finale-end-touch');const still=img(surface,'heart','всё!!');
-   attachClip(surface,{name:'всё!!',code:'heart'},auto,()=>{
-    stop(false);still.src=media.assets?.heart?.end||'bonus-media/heart-end.jpg';finished=true;updateMarker(1)
-    activateCircle(surface,'Повторить анимацию сердца',()=>go(3,true))
-   })
+   const surface=el('div','finale-end-touch');
+   const artwork=el('img','finale-end-art','',surface);artwork.src='bonus-media/heart-new.png';artwork.alt='Розовое глянцевое сердце';artwork.decoding='async';
+   star('finale-end-star-a',surface);star('finale-end-star-b',surface);star('finale-end-star-c',surface);
+   el('div','finale-end-caption','всё!!',surface);
+   activateCircle(surface,'Повторить анимацию сердца',()=>go(3,true));finished=true;
   }
   navigation()
  }
