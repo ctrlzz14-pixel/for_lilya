@@ -1,6 +1,6 @@
 /* Ordered playback: one reusable video element, automatic scene transitions, tap the circle to pause/resume. */
-const finaleParticipants=Object.freeze(["Вероничка Филина","Маринка Штрафнисимова","Лена Паневина","Победа Исаева","Егор Сигареткин","Настя Кей","Майкл Горб","Саша Камата","Женек Осадчий","Дашка Бодрых","Глеб","Никита Таткр","Вика","Тольцен","Ксеня","Аля","Лиза","Ника и Кирилл","Миша Котарев"])
-const finaleGroupParticipants=Object.freeze([...finaleParticipants.slice(0,15),'Аля и Лиза',...finaleParticipants.slice(17)])
+const finaleParticipants=Object.freeze(["Вероничка Филина","Маринка Штрафнисимова","Лена Паневина","Победа Исаева","Егор Сигареткин","Настя Кей","Майкл Горб","Саша Камата","Женек Осадчий","Дашка Бодрых","Глеб","Никита Таткр","Вика","Тольцен","Ксеня","Ника и Кирилл","Аля","Лиза"])
+const finaleGroupParticipants=Object.freeze([...finaleParticipants.slice(0,-2),'Аля и Лиза'])
 function renderFinale(parent,onAlbum,initial=0,autoplay=true){
  const media=window.finaleMedia||{personal:{},group:{},assets:{}}
  const list=(kind,names)=>names.map((name,i)=>({name,code:media[kind]?.[i+1],index:i})).filter(x=>x.code)
