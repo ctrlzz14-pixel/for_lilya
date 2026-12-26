@@ -1,5 +1,5 @@
 /* Ordered playback: one reusable video element, automatic scene transitions, tap the circle to pause/resume. */
-const finaleParticipants=Object.freeze(["Вероничка Филина","Маринка Штрафнисимова","Лена Паневина","Победа Исаева","Егор Сигареткин","Настя Кей","Майкл Горб","Саша Камата","Женек Осадчий","Дашка Бодрых","Глеб","Никита Таткр","Вика","Тольцен","Ксеня","Аля","Лиза","Вероника","Миша Котарев"])
+const finaleParticipants=Object.freeze(["Вероничка Филина","Маринка Штрафнисимова","Лена Паневина","Победа Исаева","Егор Сигареткин","Настя Кей","Майкл Горб","Саша Камата","Женек Осадчий","Дашка Бодрых","Глеб","Никита Таткр","Вика","Тольцен","Ксеня","Аля","Лиза","Ника и Кирилл","Миша Котарев"])
 const finaleGroupParticipants=Object.freeze([...finaleParticipants.slice(0,15),'Аля и Лиза',...finaleParticipants.slice(17)])
 function renderFinale(parent,onAlbum,initial=0,autoplay=true){
  const media=window.finaleMedia||{personal:{},group:{},assets:{}}
