@@ -81,22 +81,28 @@ main .finale-prev,main .finale-next{position:absolute;z-index:4;bottom:max(2.8%,
 main .finale-header .finale-return{font-size:4.15cqw;line-height:1.15;padding:2cqw 0;background:none;color:#f2dbe4;white-space:nowrap;min-height:44px;text-align:left}
 .finale-end-touch{position:absolute;inset:0;cursor:pointer;touch-action:manipulation;overflow:hidden}
 .finale-end-touch:focus-visible{outline:2px solid #f3c6d5;outline-offset:-4px}
-.finale-end-art{position:absolute;display:block;left:50%;top:39.1%;width:min(68cqw,42cqh);height:auto;transform:translate(-50%,-50%);transform-origin:center;animation:finale-heart-pop 1.5s cubic-bezier(.2,.7,.25,1) both;pointer-events:none}
+.finale-end-art{position:absolute;display:block;left:50%;top:39.1%;width:min(68cqw,42cqh);height:auto;transform:translate(-50%,-50%);transform-origin:center;opacity:1;animation:finale-heart-breathe 3.8s ease-in-out .75s infinite;pointer-events:none}
 .finale-end-caption{position:absolute;left:0;right:0;top:63.6%;transform:translateY(-50%);font:italic 17.8cqw/1 Archive,Georgia,serif;color:#ffd8e8;animation:finale-caption-in .65s .3s both;pointer-events:none}
 .finale-end-star-a,.finale-end-star-b,.finale-end-star-c{position:absolute;opacity:0;animation:finale-stars .85s .25s ease both;pointer-events:none}
 .finale-end-star-a{width:5.7cqw;right:13%;top:21%}
 .finale-end-star-b{width:4cqw;left:17%;top:52% ;animation-delay:.4s}
 .finale-end-star-c{width:3.1cqw;right:18%;top:50%;animation-delay:.55s}
-@keyframes finale-heart-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.26) rotate(-8deg)}34%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}53%{transform:translate(-50%,-50%) scale(.98)}69%{transform:translate(-50%,-50%) scale(1.035)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes finale-heart-breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.035)}}
 @keyframes finale-caption-in{from{opacity:0;transform:translateY(-45%)}to{opacity:1;transform:translateY(-50%)}}
 @keyframes finale-stars{0%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1)}100%{opacity:.65;transform:scale(.85)}}
 @media(prefers-reduced-motion:reduce){.finale-end-art,.finale-end-caption,.finale-end-star-a,.finale-end-star-b,.finale-end-star-c{animation:none}.finale-end-star-a,.finale-end-star-b,.finale-end-star-c{opacity:.65}}
 
 /* 19 participants, 18 New Year circles (Alya and Liza share one).
    Keep the last participant alone in the final row, without shrinking circles. */
-.finale-layout .finale-newyear-title{top:8%;left:5%;right:5%;font-size:min(7.5cqw,4.1cqh)!important;line-height:1.04!important;white-space:nowrap;color:#f3c6d5}
-.finale-grid{inset:14% 7.6% 14.2%;grid-template-rows:repeat(7,minmax(0,1fr))}
-.finale-tile{width:min(19cqw,9.3cqh);max-height:100%}
+.finale-layout .finale-newyear-title{top:max(6.5%,calc(env(safe-area-inset-top) + 4.4cqw));left:5%;right:5%;font-size:min(7.5cqw,4.1cqh)!important;line-height:1.04!important;white-space:nowrap;color:#f3c6d5}
+.finale-grid{
+ --grid-top:max(12.2cqh,calc(env(safe-area-inset-top) + 12.8cqw));
+ --grid-bottom:14.2cqh;
+ --tile-size:min(21cqw,calc((100cqh - var(--grid-top) - var(--grid-bottom)) / 7 - .55cqh));
+ inset:var(--grid-top) 7.6% var(--grid-bottom);
+ grid-template-rows:repeat(7,minmax(0,1fr))
+}
+.finale-grid>.finale-tile{width:var(--tile-size);height:var(--tile-size);max-height:none}
 .finale-grid>.finale-tile:nth-child(18){grid-column:3/span 2;grid-row:7}
-.finale-grid>.finale-heart{bottom:calc(100% * 1.5 / 7)}
+.finale-grid>.finale-heart{bottom:calc(100% * 1.5 / 7);font-size:6.8cqw}
 .finale-signoff{bottom:9.5%}

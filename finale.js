@@ -7,6 +7,8 @@ function renderFinale(parent,onAlbum,initial=0,autoplay=true){
  const personal=list('personal',finaleParticipants),group=list('group',finaleGroupParticipants)
  const poster=c=>media.assets?.[c]?.poster||'bonus-media/'+c+'.jpg'
  const source=c=>media.assets?.[c]?.video||'bonus-media/'+c+'.mp4'
+ // Warm and decode the ending artwork while the greetings are playing.
+ const heartArtwork=new Image();heartArtwork.src='bonus-media/heart-new.png';if(heartArtwork.decode)heartArtwork.decode().catch(()=>{})
  let page=Math.max(0,Math.min(3,initial)),personalIndex=0,groupIndex=0,layer=null,marker=null,activeCircle=null,activeClip=null,started=false,finished=false,paused=false,epoch=0,tileTimers=[],tiles=[],swipeX=0,swipeTime=0
  const root=document.createElement('section');root.className='finale-layout';root.setAttribute('aria-label','Поздравления');parent.append(root)
  const v=document.createElement('video');v.className='finale-video';v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.controls=false;v.muted=false;v.disablePictureInPicture=true
@@ -69,7 +71,7 @@ function renderFinale(parent,onAlbum,initial=0,autoplay=true){
    if(group.length)showGroup(0,auto);else {revealThrough(tiles.length-1);if(auto)tileTimers.push(setTimeout(()=>go(3,true),2200))}
   }else{
    const surface=el('div','finale-end-touch');
-   const artwork=el('img','finale-end-art','',surface);artwork.src='bonus-media/heart-new.png';artwork.alt='Розовое глянцевое сердце';artwork.decoding='async';
+   const artwork=el('img','finale-end-art','',surface);artwork.alt='Розовое глянцевое сердце';artwork.decoding='sync';artwork.src=heartArtwork.src;
    star('finale-end-star-a',surface);star('finale-end-star-b',surface);star('finale-end-star-c',surface);
    el('div','finale-end-caption','всё!!',surface);
    activateCircle(surface,'Повторить анимацию сердца',()=>go(3,true));finished=true;
