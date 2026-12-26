@@ -63,13 +63,11 @@ main .finale-prev,main .finale-next{position:absolute;z-index:4;bottom:max(2.8%,
 .finale-unrevealed.finale-revealed{opacity:1;transform:none;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.finale-screen{animation:none;opacity:1}.finale-unrevealed{transition:none}}
 
-/* Centre the paired rows and the final shared circle. */
+/* Five rows of three; centre the two greetings in the last row. */
 .finale-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 .finale-grid>.finale-tile{grid-column:span 2}
-.finale-grid>.finale-tile:nth-child(13){grid-column:2/span 2;grid-row:5}
-.finale-grid>.finale-tile:nth-child(14){grid-column:4/span 2;grid-row:5}
-.finale-grid>.finale-tile:nth-child(15){grid-column:2/span 2;grid-row:6}
-.finale-grid>.finale-tile:nth-child(16){grid-column:4/span 2;grid-row:6}
+.finale-grid>.finale-tile:nth-child(16){grid-column:2/span 2;grid-row:6}
+.finale-grid>.finale-tile:nth-child(17){grid-column:4/span 2;grid-row:6}
 .finale-grid>.finale-heart{position:absolute;left:50%;bottom:calc(100% / 12);transform:translate(-50%,50%) scale(.92);line-height:1;pointer-events:none}
 .finale-grid>.finale-heart.finale-revealed{transform:translate(-50%,50%) scale(1);pointer-events:none}
 /* The edit shares the inline video element with all greetings, including pause/resume. */
@@ -94,17 +92,15 @@ main .finale-header .finale-return{font-size:4.15cqw;line-height:1.15;padding:2c
 @keyframes finale-stars{0%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1)}100%{opacity:.65;transform:scale(.85)}}
 @media(prefers-reduced-motion:reduce){.finale-end-art,.finale-end-caption,.finale-end-star-a,.finale-end-star-b,.finale-end-star-c{animation:none}.finale-end-star-a,.finale-end-star-b,.finale-end-star-c{opacity:.65}}
 
-/* 18 personal greetings, 17 shared New Year circles.
-   Keep the last shared greeting alone in the final row. */
+/* 17 New Year circles: 3 + 3 + 3 + 3 + 3 + 2. */
 .finale-layout .finale-newyear-title{top:max(6.5%,calc(env(safe-area-inset-top) + 4.4cqw));left:5%;right:5%;font-size:min(7.5cqw,4.1cqh)!important;line-height:1.04!important;white-space:nowrap;color:#f3c6d5}
 .finale-grid{
  --grid-top:max(12.2cqh,calc(env(safe-area-inset-top) + 12.8cqw));
  --grid-bottom:14.2cqh;
- --tile-size:min(21cqw,calc((100cqh - var(--grid-top) - var(--grid-bottom)) / 7 - .55cqh));
+ --tile-size:min(21cqw,calc((100cqh - var(--grid-top) - var(--grid-bottom)) / 6 - .55cqh));
  inset:var(--grid-top) 7.6% var(--grid-bottom);
- grid-template-rows:repeat(7,minmax(0,1fr))
+ grid-template-rows:repeat(6,minmax(0,1fr))
 }
 .finale-grid>.finale-tile{width:var(--tile-size);height:var(--tile-size);max-height:none}
-.finale-grid>.finale-tile:nth-child(17){grid-column:3/span 2;grid-row:7}
-.finale-grid>.finale-heart{bottom:calc(100% * 1.5 / 7);font-size:6.8cqw}
+.finale-grid>.finale-heart{bottom:calc(100% / 12);font-size:6.8cqw}
 .finale-signoff{bottom:9.5%}
