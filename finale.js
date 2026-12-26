@@ -1,6 +1,6 @@
 /* Ordered playback: one reusable video element, automatic scene transitions, tap the circle to pause/resume. */
-const finaleParticipants=Object.freeze(["Вероничка Филина","Маринка Штрафнисимова","Лена Паневина","Победа Исаева","Егор Сигареткин","Настя Кей","Майкл Горб","Саша Камата","Женька Сосадчий","Дашка Бодрых","Глеб","Никита Таткр","Эля Микрюкова","Тольцен","Ксеня","Аля","Лиза","Миша Котарев"])
-const finaleGroupParticipants=Object.freeze([...finaleParticipants.slice(0,15),'Аля и Лиза',finaleParticipants[17]])
+const finaleParticipants=Object.freeze(["Вероничка Филина","Маринка Штрафнисимова","Лена Паневина","Победа Исаева","Егор Сигареткин","Настя Кей","Майкл Горб","Саша Камата","Женек Осадчий","Дашка Бодрых","Глеб","Никита Таткр","Вика","Тольцен","Ксеня","Аля","Лиза","Вероника","Миша Котарев"])
+const finaleGroupParticipants=Object.freeze([...finaleParticipants.slice(0,15),'Аля и Лиза',...finaleParticipants.slice(17)])
 function renderFinale(parent,onAlbum,initial=0,autoplay=true){
  const media=window.finaleMedia||{personal:{},group:{},assets:{}}
  const list=(kind,names)=>names.map((name,i)=>({name,code:media[kind]?.[i+1],index:i})).filter(x=>x.code)
@@ -57,8 +57,8 @@ function renderFinale(parent,onAlbum,initial=0,autoplay=true){
    const surface=el('div','finale-edit-touch');img(surface,'edit','Эдит воспоминаний');
    attachClip(surface,{name:'Эдит воспоминаний',code:'edit'},auto,()=>go(2,true))
   }else if(page===2){
-   groupIndex=0;tiles=[];const title=el('h2','finale-newyear-title');el('span','','с новым годом,',title);el('span','','Лиля!',title)
-   const grid=el('div','finale-grid');grid.setAttribute('aria-label','17 поздравлений от 18 участников')
+   groupIndex=0;tiles=[];const title=el('h2','finale-newyear-title');title.textContent='с новым годом, Лиля!'
+   const grid=el('div','finale-grid');grid.setAttribute('aria-label',`${finaleGroupParticipants.length} поздравлений от ${finaleParticipants.length} участников`)
    for(let j=0;j<finaleGroupParticipants.length;j++){
     const name=finaleGroupParticipants[j],code=media.group?.[j+1],tile=el('div','finale-circle finale-tile finale-unrevealed','',grid);tiles.push(tile)
     if(code){img(tile,code,name);const ix=group.findIndex(x=>x.index===j);activateCircle(tile,'Воспроизвести: '+name,()=>selectGroup(ix,true))}
